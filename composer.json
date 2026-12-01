@@ -32,7 +32,10 @@
                 "name": "fas fa-circle-up",
                 "backgroundColor": "#0e7c86",
                 "color": "#ffffff"
-            }
+            },
+            "optional-dependencies": [
+                "flarum/tags"
+            ]
         }
     },
     "minimum-stability": "beta",
