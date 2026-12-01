@@ -2,9 +2,9 @@
 
 use Ernestdefoe\Resurface\Access\DiscussionPolicy;
 use Ernestdefoe\Resurface\Api;
-use Ernestdefoe\Resurface\ResurfaceServiceProvider;
 use Ernestdefoe\Resurface\Bump;
 use Ernestdefoe\Resurface\Console\RunSchedules;
+use Ernestdefoe\Resurface\ResurfaceServiceProvider;
 use Ernestdefoe\Resurface\Search\BumpSearcher;
 use Ernestdefoe\Resurface\Search\DiscussionFilter;
 use Ernestdefoe\Resurface\Settings;

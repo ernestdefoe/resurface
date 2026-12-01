@@ -15,7 +15,7 @@ use Psr\Http\Message\ResponseInterface;
  * Users: 1 admin, 2 owner (member), 3 another member, 4 moderator.
  * Discussions (all but 2 quiet for three days):
  *  1 owner's, tag 1 · 2 owner's, active an hour ago · 3 member 3's
- *  4 owner's, locked · 5 owner's, hidden · 6 owner's, tag 2 · 7 owner's, private
+ *  4 owner's, locked · 5 owner's, hidden · 6 owner's, tag 2 · 7 owner's, private.
  */
 abstract class ResurfaceTestCase extends TestCase
 {
