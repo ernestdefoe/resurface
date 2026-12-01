@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Resurface\Tests\integration;
+namespace ErnestDefoe\Resurface\Tests\integration;
 
 use Carbon\Carbon;
 use Flarum\Discussion\Discussion;

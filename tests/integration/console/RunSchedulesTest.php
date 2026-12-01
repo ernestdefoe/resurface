@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Resurface\Tests\integration\console;
+namespace ErnestDefoe\Resurface\Tests\integration\console;
 
 use Carbon\Carbon;
-use Ernestdefoe\Resurface\Settings;
-use Ernestdefoe\Resurface\Tests\integration\ResurfaceTestCase;
+use ErnestDefoe\Resurface\Settings;
+use ErnestDefoe\Resurface\Tests\integration\ResurfaceTestCase;
 use Flarum\Group\Group;
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\Console\Application;
@@ -26,7 +26,7 @@ class RunSchedulesTest extends ResurfaceTestCase
         $this->app();
         $console = new Application('Flarum');
         $console->setAutoExit(false);
-        $console->addCommands([$this->app()->getContainer()->make(\Ernestdefoe\Resurface\Console\RunSchedules::class)]);
+        $console->addCommands([$this->app()->getContainer()->make(\ErnestDefoe\Resurface\Console\RunSchedules::class)]);
         foreach ($console->all() as $command) {
             if ($command instanceof \Illuminate\Console\Command) {
                 $command->setLaravel($this->app()->getContainer());

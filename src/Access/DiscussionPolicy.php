@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Resurface\Access;
+namespace ErnestDefoe\Resurface\Access;
 
-use Ernestdefoe\Resurface\Settings;
+use ErnestDefoe\Resurface\Settings;
 use Flarum\Discussion\Discussion;
 use Flarum\Extension\ExtensionManager;
 use Flarum\Settings\SettingsRepositoryInterface;

@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Resurface\Tests\integration\api;
+namespace ErnestDefoe\Resurface\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Resurface\Tests\integration\ResurfaceTestCase;
+use ErnestDefoe\Resurface\Tests\integration\ResurfaceTestCase;
 use PHPUnit\Framework\Attributes\Test;
 
 class LogTest extends ResurfaceTestCase

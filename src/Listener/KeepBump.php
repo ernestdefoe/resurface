@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Resurface\Listener;
+namespace ErnestDefoe\Resurface\Listener;
 
 use Flarum\Discussion\Discussion;
 

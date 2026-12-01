@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Resurface\Api;
+namespace ErnestDefoe\Resurface\Api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Resurface\Bump;
-use Ernestdefoe\Resurface\Bumper;
-use Ernestdefoe\Resurface\Schedule;
+use ErnestDefoe\Resurface\Bump;
+use ErnestDefoe\Resurface\Bumper;
+use ErnestDefoe\Resurface\Schedule;
 use Flarum\Api\Context;
 use Flarum\Api\Resource\DiscussionResource;
 use Flarum\Api\Schema;

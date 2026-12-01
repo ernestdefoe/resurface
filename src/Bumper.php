@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Resurface;
+namespace ErnestDefoe\Resurface;
 
 use Carbon\Carbon;
-use Ernestdefoe\Resurface\Event\Bumped;
-use Ernestdefoe\Resurface\Event\Bumping;
+use ErnestDefoe\Resurface\Event\Bumped;
+use ErnestDefoe\Resurface\Event\Bumping;
 use Flarum\Discussion\Discussion;
 use Flarum\Extension\ExtensionManager;
 use Flarum\Foundation\ValidationException;
@@ -81,7 +81,8 @@ class Bumper
                 throw $this->tooSoon();
             }
 
-            $this->events->dispatch(new Bumping($discussion, $actor, $source));
+            $this->events->dispatch($bumping = new Bumping($discussion, $actor, $source));
+            $this->compat('Bumping', $bumping);
 
             $now = Carbon::now()->startOfSecond();
 
@@ -117,7 +118,8 @@ class Bumper
         $discussion->resurface_bumped_at = $bump->created_at;
         $discussion->syncOriginalAttributes(['last_posted_at', 'resurface_bumped_at']);
 
-        $this->events->dispatch(new Bumped($discussion, $actor, $bump));
+        $this->events->dispatch($bumped = new Bumped($discussion, $actor, $bump));
+        $this->compat('Bumped', $bumped);
 
         return $bump;
     }
@@ -145,5 +147,18 @@ class Bumper
     private function tooSoon(): ValidationException
     {
         return new ValidationException(['resurfaceBump' => $this->translator->trans('ernestdefoe-resurface.api.too_soon')]);
+    }
+
+    /**
+     * Listener names match the event's class letter for letter, and Resurface's namespace was
+     * Ernestdefoe\ (lower-case d) until this release. An extension written for that spelling (a paid
+     * bump checking Bumping, say) still hears the event, once, and can still stop the bump.
+     */
+    private function compat(string $event, object $payload): void
+    {
+        $old = 'Ernestdefoe\\Resurface\\Event\\'.$event; // standards-ok: compat spelling
+        if ($this->events->hasListeners($old)) {
+            $this->events->dispatch($old, [$payload]);
+        }
     }
 }

@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Resurface\Search;
+namespace ErnestDefoe\Resurface\Search;
 
-use Ernestdefoe\Resurface\Bump;
+use ErnestDefoe\Resurface\Bump;
 use Flarum\Discussion\Discussion;
 use Flarum\Search\Database\AbstractSearcher;
 use Flarum\User\User;

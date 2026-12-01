@@ -1,12 +1,12 @@
 <?php
 
-namespace Ernestdefoe\Resurface\Console;
+namespace ErnestDefoe\Resurface\Console;
 
 use Carbon\Carbon;
-use Ernestdefoe\Resurface\Bump;
-use Ernestdefoe\Resurface\Bumper;
-use Ernestdefoe\Resurface\Schedule;
-use Ernestdefoe\Resurface\Settings;
+use ErnestDefoe\Resurface\Bump;
+use ErnestDefoe\Resurface\Bumper;
+use ErnestDefoe\Resurface\Schedule;
+use ErnestDefoe\Resurface\Settings;
 use Flarum\Discussion\Discussion;
 use Flarum\Foundation\ValidationException;
 use Flarum\Settings\SettingsRepositoryInterface;

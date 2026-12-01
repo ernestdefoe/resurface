@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Resurface\Api;
+namespace ErnestDefoe\Resurface\Api;
 
-use Ernestdefoe\Resurface\Bump;
+use ErnestDefoe\Resurface\Bump;
 use Flarum\Api\Endpoint;
 use Flarum\Api\Resource\AbstractDatabaseResource;
 use Flarum\Api\Schema;

@@ -94,7 +94,7 @@ A bump moves the discussion's `last_posted_at`, which is what Flarum's "Latest" 
 
 ## Charging for bumps
 
-Resurface never takes payments. For paid bumps, [Payments by Floxum](https://floxum.com) has **Pay to Bump**. Developers can hook into the `Ernestdefoe\Resurface\Event\Bumping` event, which fires once every check has passed and before the bump is made. Throwing an exception there (for example a `Flarum\Foundation\ValidationException` with a message for the member) stops the bump. `Ernestdefoe\Resurface\Event\Bumped` fires afterwards. Points, credits or a payment check can live in your own extension.
+Resurface never takes payments. For paid bumps, [Payments by Floxum](https://floxum.com) has **Pay to Bump**. Developers can hook into the `ErnestDefoe\Resurface\Event\Bumping` event, which fires once every check has passed and before the bump is made. Throwing an exception there (for example a `Flarum\Foundation\ValidationException` with a message for the member) stops the bump. `ErnestDefoe\Resurface\Event\Bumped` fires afterwards. Points, credits or a payment check can live in your own extension.
 
 ## API
 

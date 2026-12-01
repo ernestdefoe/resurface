@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Resurface\Event;
+namespace ErnestDefoe\Resurface\Event;
 
-use Ernestdefoe\Resurface\Bump;
+use ErnestDefoe\Resurface\Bump;
 use Flarum\Discussion\Discussion;
 use Flarum\User\User;
 

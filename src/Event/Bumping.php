@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Resurface\Event;
+namespace ErnestDefoe\Resurface\Event;
 
 use Flarum\Discussion\Discussion;
 use Flarum\User\User;

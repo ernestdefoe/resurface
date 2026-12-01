@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Resurface\Search;
+namespace ErnestDefoe\Resurface\Search;
 
 use Flarum\Search\Database\DatabaseSearchState;
 use Flarum\Search\Filter\FilterInterface;

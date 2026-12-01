@@ -42,12 +42,13 @@
     "prefer-stable": true,
     "autoload": {
         "psr-4": {
-            "Ernestdefoe\\Resurface\\": "src/"
-        }
+            "ErnestDefoe\\Resurface\\": "src/"
+        },
+        "files": ["compat.php"]
     },
     "autoload-dev": {
         "psr-4": {
-            "Ernestdefoe\\Resurface\\Tests\\": "tests/"
+            "ErnestDefoe\\Resurface\\Tests\\": "tests/"
         }
     },
     "require-dev": {

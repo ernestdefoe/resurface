@@ -1,13 +1,13 @@
 <?php
 
-use Ernestdefoe\Resurface\Access\DiscussionPolicy;
-use Ernestdefoe\Resurface\Api;
-use Ernestdefoe\Resurface\Bump;
-use Ernestdefoe\Resurface\Console\RunSchedules;
-use Ernestdefoe\Resurface\ResurfaceServiceProvider;
-use Ernestdefoe\Resurface\Search\BumpSearcher;
-use Ernestdefoe\Resurface\Search\DiscussionFilter;
-use Ernestdefoe\Resurface\Settings;
+use ErnestDefoe\Resurface\Access\DiscussionPolicy;
+use ErnestDefoe\Resurface\Api;
+use ErnestDefoe\Resurface\Bump;
+use ErnestDefoe\Resurface\Console\RunSchedules;
+use ErnestDefoe\Resurface\ResurfaceServiceProvider;
+use ErnestDefoe\Resurface\Search\BumpSearcher;
+use ErnestDefoe\Resurface\Search\DiscussionFilter;
+use ErnestDefoe\Resurface\Settings;
 use Flarum\Api\Endpoint;
 use Flarum\Api\Resource\DiscussionResource;
 use Flarum\Discussion\Discussion;

@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Resurface;
+namespace ErnestDefoe\Resurface;
 
-use Ernestdefoe\Resurface\Listener\KeepBump;
+use ErnestDefoe\Resurface\Listener\KeepBump;
 use Flarum\Discussion\Discussion;
 use Flarum\Foundation\AbstractServiceProvider;
 

@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Resurface\Tests\integration\api;
+namespace ErnestDefoe\Resurface\Tests\integration\api;
 
-use Ernestdefoe\Resurface\Tests\integration\ResurfaceTestCase;
+use ErnestDefoe\Resurface\Tests\integration\ResurfaceTestCase;
 use Flarum\Group\Group;
 use PHPUnit\Framework\Attributes\Test;
 

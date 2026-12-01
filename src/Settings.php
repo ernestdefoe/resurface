@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Resurface;
+namespace ErnestDefoe\Resurface;
 
 final class Settings
 {

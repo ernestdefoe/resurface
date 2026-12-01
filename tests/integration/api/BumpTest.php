@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Resurface\Tests\integration\api;
+namespace ErnestDefoe\Resurface\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Resurface\Settings;
-use Ernestdefoe\Resurface\Tests\integration\ResurfaceTestCase;
+use ErnestDefoe\Resurface\Settings;
+use ErnestDefoe\Resurface\Tests\integration\ResurfaceTestCase;
 use Flarum\Discussion\Discussion;
 use Flarum\User\Guest;
 use PHPUnit\Framework\Attributes\Test;
@@ -269,5 +269,34 @@ class BumpTest extends ResurfaceTestCase
         $this->assertEquals(200, $response->getStatusCode(), (string) $response->getBody());
         $this->assertSame([], array_values(array_filter($queries, fn ($sql) => str_contains($sql, 'resurface_'))));
         $this->assertArrayNotHasKey('resurfaceCanBump', $this->json($response)['data']['attributes']);
+    }
+
+    #[Test]
+    public function a_listener_written_for_the_old_namespace_spelling_can_still_stop_a_bump(): void
+    {
+        // Resurface was Ernestdefoe\Resurface\ before; a paid-bump check written then listens to that name.
+        $this->extend((new \Flarum\Extend\Event())->listen('Ernestdefoe\\Resurface\\Event\\Bumping', function (\ErnestDefoe\Resurface\Event\Bumping $event) {
+            throw new \Flarum\Foundation\ValidationException(['bump' => 'Pay first']);
+        }));
+
+        $this->assertEquals(422, $this->bump(1, 2)->getStatusCode());
+        $this->assertNull($this->row(1)->resurface_bumped_at);
+        $this->assertSame(0, $this->bumps());
+    }
+
+    #[Test]
+    public function the_old_spelling_of_bumped_is_heard_once(): void
+    {
+        $old = $new = 0;
+        $this->extend((new \Flarum\Extend\Event())
+            ->listen(\ErnestDefoe\Resurface\Event\Bumped::class, function () use (&$new) {
+                $new++;
+            })
+            ->listen('Ernestdefoe\\Resurface\\Event\\Bumped', function (\ErnestDefoe\Resurface\Event\Bumped $event) use (&$old) {
+                $old++;
+            }));
+
+        $this->assertEquals(200, $this->bump(1, 2)->getStatusCode());
+        $this->assertSame([1, 1], [$new, $old]);
     }
 }
